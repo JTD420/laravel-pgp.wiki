@@ -10,10 +10,14 @@ You can require the package via composer:
 ### Installing the package
 
 To install the package into your Laravel application, you need to require it using composer and run the following Artisan command:
-`php artisan PGP::install blade`
+```
+php artisan PGP::install blade
+```
 
 If you prefer a dark theme, the following command can be run instead with the `--dark` option:
-`php artisan PGP::install blade --dark`
+```
+php artisan PGP::install blade --dark
+```
 
 ## Usage
 
@@ -25,7 +29,7 @@ use App\Http\Controllers\PGPController;
 $controller = new PGPController();
 ```
 
-## Generating a Keypair
+### Generating a Keypair
 The `generate_keypair` method generates a public/private keypair and returns both the public and private key as enarmoured PGP keys.
 ```php
 $keypair = $controller->generate_keypair('Name', 'email@email.com', 'RealSecurePassPhrase');
@@ -33,13 +37,13 @@ $public_key = $keypair['public_key'];
 $private_key = $keypair['private_key'];
 ```
 
-## Encrypting a Message
+### Encrypting a Message
 The `encrypt` method takes a public key and a message and returns an encrypted enarmoured PGP message.
 ```php
 $encrypted_message = $controller->encrypt($public_key, 'secret message');
 ```
 
-## Decrypting a Message
+### Decrypting a Message
 The `decrypt` method takes a private key, encrypted message and passphrase and returns either the decrypted message or a json error if decryption fails.
 ```php
 $decrypted_message = $controller->decrypt($private_key, $encrypted_message, 'RealSecurePassPhrase');
